@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HuyThanh.com — Book nhân viên nam rót bia số 1 Việt Nam</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night:#17110A;
+    --night-2:#211913;
+    --bia:#F2A900;
+    --bia-deep:#E8930C;
+    --foam:#FBF3D9;
+    --foam-dim:#E9DFC2;
+    --ice:#7FD4E8;
+    --hot:#F0472E;
+    --line:rgba(251,243,217,.14);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Be Vietnam Pro',sans-serif;
+    background:var(--night);
+    color:var(--foam);
+    overflow-x:hidden;
+    line-height:1.6;
+  }
+  h1,h2,h3,.display{font-family:'Baloo 2',cursive;line-height:1.05;letter-spacing:-.01em}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 22px}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky;top:0;z-index:50;
+    background:rgba(23,17,10,.82);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .logo{display:flex;align-items:center;gap:9px;font-family:'Baloo 2';font-weight:800;font-size:1.35rem}
+  .logo .dot{color:var(--bia)}
+  .logo .mug{font-size:1.5rem;filter:drop-shadow(0 2px 6px rgba(242,169,0,.5))}
+  .nav-links{display:flex;gap:26px;font-weight:500;font-size:.95rem;color:var(--foam-dim)}
+  .nav-links a:hover{color:var(--bia)}
+  .nav-cta{
+    background:var(--bia);color:var(--night);
+    font-family:'Baloo 2';font-weight:700;font-size:.95rem;
+    padding:9px 20px;border-radius:30px;
+    box-shadow:0 4px 18px rgba(242,169,0,.35);
+    transition:transform .15s;
+  }
+  .nav-cta:hover{transform:translateY(-2px) rotate(-1.5deg)}
+  @media(max-width:720px){.nav-links{display:none}}
+
+  /* ---------- HERO ---------- */
+  header{position:relative;padding:70px 0 40px;overflow:hidden}
+  .glow{
+    position:absolute;top:-140px;right:-120px;width:520px;height:520px;
+    background:radial-gradient(circle,rgba(242,169,0,.22),transparent 65%);
+    pointer-events:none;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center;position:relative;z-index:2}
+  .badge{
+    display:inline-flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:30px;
+    padding:7px 15px;font-size:.82rem;font-weight:600;color:var(--foam-dim);
+    margin-bottom:22px;
+  }
+  .badge .blink{width:8px;height:8px;border-radius:50%;background:var(--hot);animation:blink 1.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.3}}
+  header h1{font-size:clamp(2.5rem,6vw,4.2rem);font-weight:800}
+  header h1 .hl{color:var(--bia);position:relative;white-space:nowrap}
+  header h1 .hl::after{
+    content:"";position:absolute;left:0;right:0;bottom:6px;height:14px;
+    background:rgba(242,169,0,.18);z-index:-1;border-radius:4px;
+  }
+  .sub{font-size:1.12rem;color:var(--foam-dim);margin:22px 0 30px;max-width:520px}
+  .hero-btns{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+  .btn-primary{
+    background:var(--bia);color:var(--night);
+    font-family:'Baloo 2';font-weight:700;font-size:1.05rem;
+    padding:14px 30px;border-radius:40px;border:none;cursor:pointer;
+    box-shadow:0 8px 26px rgba(242,169,0,.4);
+    transition:transform .15s;
+  }
+  .btn-primary:hover{transform:translateY(-3px) scale(1.02)}
+  .btn-ghost{
+    font-family:'Baloo 2';font-weight:600;font-size:1.02rem;color:var(--foam);
+    padding:14px 22px;border-radius:40px;border:1px solid var(--line);cursor:pointer;
+    background:transparent;transition:.15s;
+  }
+  .btn-ghost:hover{border-color:var(--bia);color:var(--bia)}
+  .trust{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}
+  .trust div{display:flex;flex-direction:column}
+  .trust b{font-family:'Baloo 2';font-size:1.6rem;color:var(--bia)}
+  .trust span{font-size:.82rem;color:var(--foam-dim)}
+
+  /* ---------- BEER GLASS ---------- */
+  .glass-stage{display:flex;justify-content:center;align-items:flex-end}
+  .glass{
+    position:relative;width:200px;height:290px;
+    border:6px solid var(--foam);border-top:none;
+    border-radius:14px 14px 26px 26px;
+    background:rgba(251,243,217,.05);
+    overflow:hidden;cursor:pointer;
+    box-shadow:0 20px 50px rgba(0,0,0,.5), inset 0 0 30px rgba(255,255,255,.06);
+    animation:sway 5s ease-in-out infinite;
+  }
+  @keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+  .beer{
+    position:absolute;left:0;right:0;bottom:0;height:0;
+    background:linear-gradient(to top,var(--bia-deep),var(--bia));
+    animation:fill 3.5s ease-out forwards;
+  }
+  @keyframes fill{to{height:78%}}
+  .foam{position:absolute;left:0;right:0;top:-14px;height:34px}
+  .foam span{
+    position:absolute;bottom:0;background:var(--foam);border-radius:50%;
+    animation:rise 2.6s linear infinite;
+  }
+  @keyframes rise{
+    0%{transform:translateY(0);opacity:0}
+    20%{opacity:.9}
+    100%{transform:translateY(-160px);opacity:0}
+  }
+  .bubbles{position:absolute;inset:0;pointer-events:none}
+  .bubbles i{
+    position:absolute;bottom:10%;width:7px;height:7px;border-radius:50%;
+    background:rgba(255,255,255,.55);animation:bub 3s linear infinite;
+  }
+  @keyframes bub{0%{transform:translateY(0);opacity:0}30%{opacity:1}100%{transform:translateY(-180px);opacity:0}}
+  .handle{
+    position:absolute;right:-46px;top:60px;width:44px;height:120px;
+    border:6px solid var(--foam);border-left:none;border-radius:0 40px 40px 0;
+  }
+  .clink-hint{text-align:center;margin-top:18px;font-size:.85rem;color:var(--foam-dim)}
+  @media(max-width:840px){
+    .hero-grid{grid-template-columns:1fr;gap:30px}
+    .glass-stage{order:-1}
+  }
+
+  /* ---------- MARQUEE ---------- */
+  .marquee{
+    background:var(--bia);color:var(--night);overflow:hidden;
+    padding:13px 0;white-space:nowrap;transform:rotate(-1deg);margin:10px 0;
+  }
+  .marquee-in{display:inline-block;animation:scroll 22s linear infinite;font-family:'Baloo 2';font-weight:700;font-size:1.1rem}
+  .marquee-in span{margin:0 26px}
+  @keyframes scroll{to{transform:translateX(-50%)}}
+
+  /* ---------- SECTIONS ---------- */
+  section{padding:78px 0}
+  .eyebrow{
+    display:inline-block;font-family:'Baloo 2';font-weight:700;font-size:.9rem;
+    color:var(--bia);text-transform:uppercase;letter-spacing:.12em;margin-bottom:12px;
+  }
+  .sec-title{font-size:clamp(1.9rem,4.5vw,2.9rem);font-weight:800;margin-bottom:14px}
+  .sec-lead{color:var(--foam-dim);max-width:560px;font-size:1.05rem}
+
+  /* services */
+  .serv-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
+  .serv{
+    background:var(--night-2);border:1px solid var(--line);border-radius:20px;
+    padding:28px;transition:.2s;position:relative;overflow:hidden;
+  }
+  .serv:hover{transform:translateY(-4px);border-color:rgba(242,169,0,.5)}
+  .serv .ic{font-size:2.2rem;margin-bottom:14px;display:block}
+  .serv h3{font-size:1.25rem;font-weight:700;margin-bottom:8px}
+  .serv p{color:var(--foam-dim);font-size:.96rem}
+  @media(max-width:720px){.serv-grid{grid-template-columns:1fr}}
+
+  /* staff */
+  .staff-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+  .card{
+    background:linear-gradient(180deg,var(--night-2),#1b140d);
+    border:1px solid var(--line);border-radius:22px;overflow:hidden;
+    transition:.2s;
+  }
+  .card:hover{transform:translateY(-6px) rotate(-1deg);border-color:rgba(242,169,0,.55)}
+  .card .avatar{
+    height:130px;display:flex;align-items:center;justify-content:center;font-size:3.4rem;
+    background:radial-gradient(circle at 50% 40%,rgba(242,169,0,.28),transparent 70%);
+  }
+  .card .body{padding:18px}
+  .card h3{font-size:1.1rem;font-weight:700}
+  .card .role{color:var(--bia);font-size:.85rem;font-weight:600;margin:2px 0 10px}
+  .card .stats{display:flex;flex-direction:column;gap:6px;font-size:.82rem;color:var(--foam-dim)}
+  .card .stats span{display:flex;justify-content:space-between}
+  .card .stats b{color:var(--foam)}
+  .star{color:var(--bia)}
+  @media(max-width:900px){.staff-grid{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.staff-grid{grid-template-columns:1fr}}
+
+  /* pricing */
+  .price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:44px}
+  .plan{
+    background:var(--night-2);border:1px solid var(--line);border-radius:22px;
+    padding:30px 26px;position:relative;transition:.2s;
+  }
+  .plan:hover{transform:translateY(-4px)}
+  .plan.top{border-color:var(--bia);box-shadow:0 14px 40px rgba(242,169,0,.18)}
+  .plan.top::before{
+    content:"🔥 Bán chạy nhất";position:absolute;top:-13px;left:50%;transform:translateX(-50%);
+    background:var(--bia);color:var(--night);font-family:'Baloo 2';font-weight:700;font-size:.78rem;
+    padding:5px 14px;border-radius:20px;white-space:nowrap;
+  }
+  .plan h3{font-size:1.35rem;font-weight:700}
+  .plan .tag{color:var(--foam-dim);font-size:.9rem;margin-bottom:16px}
+  .plan .cost{font-family:'Baloo 2';font-size:2.2rem;font-weight:800;color:var(--bia)}
+  .plan .cost small{font-size:.9rem;color:var(--foam-dim);font-weight:400}
+  .plan ul{list-style:none;margin:20px 0 24px;display:flex;flex-direction:column;gap:10px}
+  .plan li{font-size:.92rem;color:var(--foam-dim);display:flex;gap:9px}
+  .plan li::before{content:"🍺";font-size:.9rem}
+  .plan .pick{
+    display:block;text-align:center;width:100%;padding:12px;border-radius:30px;cursor:pointer;
+    font-family:'Baloo 2';font-weight:700;font-size:1rem;border:1px solid var(--line);
+    background:transparent;color:var(--foam);transition:.15s;
+  }
+  .plan.top .pick{background:var(--bia);color:var(--night);border-color:var(--bia)}
+  .plan .pick:hover{border-color:var(--bia);color:var(--bia)}
+  .plan.top .pick:hover{color:var(--night);transform:translateY(-2px)}
+  @media(max-width:820px){.price-grid{grid-template-columns:1fr}}
+
+  /* booking */
+  .book{background:var(--night-2);border:1px solid var(--line);border-radius:26px;padding:44px;margin-top:44px}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  .field{display:flex;flex-direction:column;gap:6px}
+  .field.full{grid-column:1/-1}
+  .field label{font-size:.86rem;font-weight:600;color:var(--foam-dim)}
+  .field input,.field select{
+    background:var(--night);border:1px solid var(--line);border-radius:12px;
+    padding:13px 15px;color:var(--foam);font-family:inherit;font-size:.95rem;
+  }
+  .field input:focus,.field select:focus{outline:none;border-color:var(--bia)}
+  .submit{
+    grid-column:1/-1;background:var(--bia);color:var(--night);border:none;cursor:pointer;
+    font-family:'Baloo 2';font-weight:700;font-size:1.1rem;padding:15px;border-radius:40px;
+    box-shadow:0 8px 26px rgba(242,169,0,.35);transition:transform .15s;
+  }
+  .submit:hover{transform:translateY(-3px)}
+  .toast{
+    display:none;grid-column:1/-1;text-align:center;margin-top:6px;
+    color:var(--bia);font-family:'Baloo 2';font-weight:600;
+  }
+  @media(max-width:640px){.form-grid{grid-template-columns:1fr}.book{padding:28px}}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);padding:44px 0 30px}
+  .foot-top{display:flex;justify-content:space-between;flex-wrap:wrap;gap:24px;align-items:flex-start}
+  .disclaimer{
+    background:rgba(240,71,46,.08);border:1px solid rgba(240,71,46,.3);
+    border-radius:16px;padding:18px 20px;margin:28px 0;font-size:.9rem;color:var(--foam-dim);
+  }
+  .disclaimer b{color:var(--hot)}
+  .foot-links{display:flex;gap:22px;flex-wrap:wrap;font-size:.9rem;color:var(--foam-dim)}
+  .foot-links a:hover{color:var(--bia)}
+  .copy{margin-top:24px;font-size:.82rem;color:var(--foam-dim);opacity:.7}
+
+  /* clink toast */
+  .clink{
+    position:fixed;left:50%;bottom:40px;transform:translateX(-50%) translateY(20px);
+    background:var(--bia);color:var(--night);font-family:'Baloo 2';font-weight:800;font-size:1.3rem;
+    padding:14px 34px;border-radius:50px;opacity:0;pointer-events:none;z-index:99;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);transition:.3s;
+  }
+  .clink.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+  @media(prefers-reduced-motion:reduce){
+    *{animation:none!important;scroll-behavior:auto}
+    .beer{height:78%}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap nav-in">
+    <div class="logo"><span class="mug">🍺</span>HuyThanh<span class="dot">.com</span></div>
+    <div class="nav-links">
+      <a href="#dichvu">Dịch vụ</a>
+      <a href="#nhanvien">Nhân viên</a>
+      <a href="#gia">Bảng giá</a>
+      <a href="#book">Đặt lịch</a>
+    </div>
+    <a href="#book" class="nav-cta">Book ngay 🍻</a>
+  </div>
+</nav>
+
+<header>
+  <div class="glow"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <div class="badge"><span class="blink"></span> 100% HƯ CẤU • CHỈ ĐỂ CƯỜI CHO VUI</div>
+      <h1>Book <span class="hl">nhân viên nam</span> rót bia số 1 Việt Nam</h1>
+      <p class="sub">Nền tảng đặt "trợ lý bàn nhậu" chuyên nghiệp cho mọi buổi lai rai. Tay chắc, ly đầy, chuyện dài — anh em cứ ngồi yên, phần rót cứ để tụi tôi lo.</p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="scrollTo2('book')">Đặt anh rót bia 🍻</button>
+        <button class="btn-ghost" onclick="scrollTo2('nhanvien')">Xem đội hình</button>
+      </div>
+      <div class="trust">
+        <div><b>4.9★</b><span>1.028 đánh giá "cạn"</span></div>
+        <div><b>0 giọt</b><span>bia bị tràn ra bàn</span></div>
+        <div><b>100%</b><span>hô đúng nhịp cụng ly</span></div>
+      </div>
+    </div>
+
+    <div>
+      <div class="glass-stage">
+        <div class="glass" onclick="clink()" title="Bấm để cụng ly">
+          <div class="foam" id="foam"></div>
+          <div class="beer">
+            <div class="bubbles" id="bubbles"></div>
+          </div>
+          <div class="handle"></div>
+        </div>
+      </div>
+      <p class="clink-hint">👆 Bấm vào ly để cụng "một trăm phần trăm"</p>
+    </div>
+  </div>
+</header>
+
+<div class="marquee">
+  <div class="marquee-in">
+    <span>🍺 RÓT KHÔNG TRÀN</span><span>🧊 THAY ĐÁ TỰ GIÁC</span><span>🤝 CỤNG LY ĐÚNG NHỊP</span><span>📞 NGHE TÂM SỰ DEADLINE</span><span>🎤 HÁT KARAOKE PHỤ HỌA</span>
+    <span>🍺 RÓT KHÔNG TRÀN</span><span>🧊 THAY ĐÁ TỰ GIÁC</span><span>🤝 CỤNG LY ĐÚNG NHỊP</span><span>📞 NGHE TÂM SỰ DEADLINE</span><span>🎤 HÁT KARAOKE PHỤ HỌA</span>
+  </div>
+</div>
+
+<!-- SERVICES -->
+<section id="dichvu">
+  <div class="wrap">
+    <span class="eyebrow">Mô tả dịch vụ</span>
+    <h2 class="sec-title">Tụi tôi làm gì trên bàn nhậu?</h2>
+    <p class="sec-lead">Đội ngũ nhân viên nam U36 — tuổi đủ chín, tay đủ chắc, tâm đủ vững để đồng hành cùng anh em tới lon cuối cùng.</p>
+
+    <div class="serv-grid">
+      <div class="serv">
+        <span class="ic">🍺</span>
+        <h3>Rót bia không tràn</h3>
+        <p>Nghiêng ly 45 độ, canh bọt hai phân, rót một hơi mượt như thơ. Tuyệt đối không để bia tràn ướt bàn hay ướt tay anh em.</p>
+      </div>
+      <div class="serv">
+        <span class="ic">🤝</span>
+        <h3>Cụng ly & hô "100%!"</h3>
+        <p>Biết cụng ly, pha trò, và hô "một trăm phần trăm!" đúng thời điểm — không sớm một giây, không trễ một nhịp.</p>
+      </div>
+      <div class="serv">
+        <span class="ic">🧊</span>
+        <h3>Support chuyên nghiệp</h3>
+        <p>Tự giác lấy đá, thay đá, dọn vỏ lon, gọi thêm mồi. Anh em không cần đưa mắt — tụi tôi đã đứng dậy làm rồi.</p>
+      </div>
+      <div class="serv">
+        <span class="ic">📞</span>
+        <h3>Chuyên gia lắng nghe</h3>
+        <p>Nghe tâm sự từ deadline, game, tới chuyện "vợ ở nhà" và cả "ngày xưa anh..." — gật đúng chỗ, thở dài đúng lúc.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAFF -->
+<section id="nhanvien" style="background:var(--night-2)">
+  <div class="wrap">
+    <span class="eyebrow">Đội hình chủ lực</span>
+    <h2 class="sec-title">Chọn anh hợp gu bàn nhậu</h2>
+    <p class="sec-lead">Mỗi anh một tuyệt kỹ. Tất cả đều đã "tốt nghiệp" ít nhất 500 buổi nhậu thực chiến.</p>
+
+    <div class="staff-grid">
+      <div class="card">
+        <div class="avatar">🧔</div>
+        <div class="body">
+          <h3>Anh Tuấn</h3>
+          <div class="role">"Không Tràn"</div>
+          <div class="stats">
+            <span>Độ chắc tay <b>99%</b></span>
+            <span>Rót đẹp <b class="star">★★★★★</b></span>
+            <span>Tửu lượng <b>Vô đối</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="avatar">😎</div>
+        <div class="body">
+          <h3>Anh Hùng</h3>
+          <div class="role">"100 Phần Trăm"</div>
+          <div class="stats">
+            <span>Canh nhịp <b>Chuẩn</b></span>
+            <span>Khí thế <b class="star">★★★★★</b></span>
+            <span>Giọng hô <b>Vang</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="avatar">🥸</div>
+        <div class="body">
+          <h3>Anh Nam</h3>
+          <div class="role">"Master Thay Đá"</div>
+          <div class="stats">
+            <span>Tốc độ đá <b>0.5s</b></span>
+            <span>Chăm chỉ <b class="star">★★★★★</b></span>
+            <span>Dọn bàn <b>Sạch</b></span>
+          </div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="avatar">🤗</div>
+        <div class="body">
+          <h3>Anh Long</h3>
+          <div class="role">"Tri Kỷ Deadline"</div>
+          <div class="stats">
+            <span>Lắng nghe <b>Max</b></span>
+            <span>Đồng cảm <b class="star">★★★★★</b></span>
+            <span>Gật đầu <b>Đúng lúc</b></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="gia">
+  <div class="wrap">
+    <span class="eyebrow">Bảng giá</span>
+    <h2 class="sec-title">Chọn gói theo độ "máu"</h2>
+    <p class="sec-lead">Thanh toán bằng... một chầu bia mời anh em. Giá dưới đây hoàn toàn tượng trưng cho vui.</p>
+
+    <div class="price-grid">
+      <div class="plan">
+        <h3>Gói Lai Rai</h3>
+        <div class="tag">Cho buổi nhẹ nhàng 2–4 người</div>
+        <div class="cost">1 két <small>/ buổi</small></div>
+        <ul>
+          <li>1 anh rót bia không tràn</li>
+          <li>Thay đá cơ bản</li>
+          <li>Cụng ly tối đa 20 lần</li>
+        </ul>
+        <button class="pick" onclick="pickPlan('Lai Rai')">Chọn gói này</button>
+      </div>
+
+      <div class="plan top">
+        <h3>Gói Nhậu Cứng</h3>
+        <div class="tag">Cho team deadline vừa deploy xong</div>
+        <div class="cost">2 két <small>/ buổi</small></div>
+        <ul>
+          <li>2 anh support song song</li>
+          <li>Thay đá & dọn vỏ không giới hạn</li>
+          <li>Hô "100%!" đúng nhịp</li>
+          <li>Nghe tâm sự deadline miễn phí</li>
+        </ul>
+        <button class="pick" onclick="pickPlan('Nhậu Cứng')">Chọn gói này</button>
+      </div>
+
+      <div class="plan">
+        <h3>Gói Bay Màu</h3>
+        <div class="tag">Cho hội "tới bến không về"</div>
+        <div class="cost">Vô hạn <small>/ đêm</small></div>
+        <ul>
+          <li>Full đội hình 4 anh</li>
+          <li>Karaoke phụ họa</li>
+          <li>Gọi taxi cuối buổi</li>
+          <li>Bảo mật chuyện "ngày xưa anh..."</li>
+        </ul>
+        <button class="pick" onclick="pickPlan('Bay Màu')">Chọn gói này</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="book" style="background:var(--night-2)">
+  <div class="wrap">
+    <span class="eyebrow">Đặt lịch</span>
+    <h2 class="sec-title">Book một anh cho buổi tối nay</h2>
+    <p class="sec-lead">Điền thông tin, tụi tôi có mặt trong 15 phút (theo truyền thuyết).</p>
+
+    <div class="book">
+      <div class="form-grid">
+        <div class="field">
+          <label>Tên anh em</label>
+          <input type="text" placeholder="VD: Huy Thành" id="fName">
+        </div>
+        <div class="field">
+          <label>Số điện thoại</label>
+          <input type="tel" placeholder="09xx xxx xxx">
+        </div>
+        <div class="field">
+          <label>Chọn anh</label>
+          <select id="fStaff">
+            <option>Anh Tuấn "Không Tràn"</option>
+            <option>Anh Hùng "100 Phần Trăm"</option>
+            <option>Anh Nam "Master Thay Đá"</option>
+            <option>Anh Long "Tri Kỷ Deadline"</option>
+            <option>Full đội hình 4 anh</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>Gói dịch vụ</label>
+          <select id="fPlan">
+            <option>Gói Lai Rai</option>
+            <option>Gói Nhậu Cứng</option>
+            <option>Gói Bay Màu</option>
+          </select>
+        </div>
+        <div class="field full">
+          <label>Địa điểm nhậu</label>
+          <input type="text" placeholder="Quán ruột, nhà anh Thành, hay... rooftop?">
+        </div>
+        <button class="submit" onclick="submitBook()">🍻 Xác nhận book — 100% hư cấu</button>
+        <div class="toast" id="toast"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="logo" style="margin-bottom:10px"><span class="mug">🍺</span>HuyThanh<span class="dot">.com</span></div>
+        <p style="color:var(--foam-dim);font-size:.92rem;max-width:340px">Nền tảng book nhân viên nam rót bia số 1 trong truyền thuyết của team.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#dichvu">Dịch vụ</a>
+        <a href="#nhanvien">Nhân viên</a>
+        <a href="#gia">Bảng giá</a>
+        <a href="#book">Đặt lịch</a>
+      </div>
+    </div>
+
+    <div class="disclaimer">
+      ⚠️ <b>Lưu ý:</b> Trang web này 100% hư cấu, dựng lên để cười cho vui với team. Không có dịch vụ thật, không thu tiền, không có anh nào tới rót bia đâu. Hãy nhậu có trách nhiệm và đừng lái xe sau khi uống nhé! 🍻
+    </div>
+
+    <p class="copy">© 2026 HuyThanh.com — Made for fun. Đã cạn ly bản quyền.</p>
+  </div>
+</footer>
+
+<div class="clink" id="clink">🍻 MỘT TRĂM PHẦN TRĂM!</div>
+
+<script>
+  // foam bubbles on top
+  const foam = document.getElementById('foam');
+  for(let i=0;i<10;i++){
+    const s=document.createElement('span');
+    const size=8+Math.random()*16;
+    s.style.width=size+'px';s.style.height=size+'px';
+    s.style.left=(Math.random()*90)+'%';
+    s.style.animationDelay=(Math.random()*2.6)+'s';
+    foam.appendChild(s);
+  }
+  // rising bubbles inside beer
+  const bub=document.getElementById('bubbles');
+  for(let i=0;i<12;i++){
+    const b=document.createElement('i');
+    b.style.left=(Math.random()*90)+'%';
+    b.style.animationDelay=(Math.random()*3)+'s';
+    b.style.width=b.style.height=(4+Math.random()*6)+'px';
+    bub.appendChild(b);
+  }
+
+  function scrollTo2(id){document.getElementById(id).scrollIntoView({behavior:'smooth'})}
+
+  const clinkEl=document.getElementById('clink');
+  let clinkT;
+  function clink(){
+    clinkEl.classList.add('show');
+    clearTimeout(clinkT);
+    clinkT=setTimeout(()=>clinkEl.classList.remove('show'),1400);
+  }
+
+  function pickPlan(name){
+    document.getElementById('fPlan').value='Gói '+name;
+    scrollTo2('book');
+  }
+
+  function submitBook(){
+    const name=document.getElementById('fName').value.trim()||'anh em';
+    const staff=document.getElementById('fStaff').value;
+    const plan=document.getElementById('fPlan').value;
+    const t=document.getElementById('toast');
+    t.style.display='block';
+    t.textContent=`✅ ${name} ơi, đã ghi nhận ${staff} theo ${plan}. Anh đang xỏ dép chạy tới rồi! (đùa thôi 😄)`;
+    clink();
+  }
+</script>
+</body>
+</html>
